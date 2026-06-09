@@ -1,0 +1,29 @@
+<launch>
+  <!-- JungleBot — start all core nodes
+       Adjust which nodes to run as needed; camera may be run separately.
+  -->
+
+  <!-- Speech recognition — hold SPACE to speak -->
+  <node pkg="jupiter_chat_bridge" type="google_sr.py" name="google_sr" output="screen" />
+
+  <!-- Vision intent router (needs OPENAI_API_KEY in environment) -->
+  <node pkg="jupiter_chat_bridge" type="vision_intent_node.py" name="vision_intent" output="screen" />
+
+  <!-- Chat bridge (OpenAI cloud) -->
+  <node pkg="jupiter_chat_bridge" type="chat_bridge_node.py" name="chat_bridge" output="screen" />
+
+  <!-- Text-to-speech -->
+  <node pkg="jupiter_chat_bridge" type="google_tts.py" name="google_tts" output="screen" />
+
+  <!-- Dashboard (PyQt5) — optional GUI -->
+  <node pkg="jupiter_chat_bridge" type="robot_dashboard.py" name="robot_dashboard" output="screen" />
+
+  <!-- Optional: if you have usb_cam package and want it launched here, uncomment and configure -->
+  <node pkg="usb_cam" type="usb_cam_node" name="usb_cam" output="screen">
+    <param name="video_device" value="/dev/video2"/>
+    <param name="image_width" value="640"/>
+    <param name="image_height" value="480"/>
+    <param name="pixel_format" value="yuyv"/>    <!-- force YUYV (matches device) -->
+    <param name="io_method" value="mmap"/>       <!-- recommended -->
+  </node>
+</launch>
